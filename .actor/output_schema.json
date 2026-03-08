@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Contact Info Scraper Output",
+  "description": "Contact information extracted from websites including emails, phone numbers, social media profiles, and physical addresses.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Contact Information",
+      "description": "Extracted contact details per website: emails, phones, social profiles, addresses, and contact page URL.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

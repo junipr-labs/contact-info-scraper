@@ -1,0 +1,107 @@
+{
+  "title": "Contact Info Scraper Input",
+  "description": "Scrape contact information (emails, phone numbers, social media links, addresses) from any website.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "URLs to Scrape",
+      "type": "array",
+      "description": "List of website URLs to scrape for contact information. Each URL will be crawled for emails, phone numbers, social profiles, and addresses.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": ["https://crawlee.dev"],
+      "prefill": ["https://crawlee.dev"]
+    },
+    "maxPages": {
+      "title": "Max Pages per Domain",
+      "type": "integer",
+      "description": "Maximum number of pages to crawl per domain. Higher values find more contact info but take longer.",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 100,
+      "editor": "number",
+      "prefill": 10
+    },
+    "followLinks": {
+      "title": "Follow Internal Links",
+      "type": "boolean",
+      "description": "Follow internal links to discover more pages with contact information. Recommended for thorough scraping.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "priorityPages": {
+      "title": "Priority Pages",
+      "type": "array",
+      "description": "URL paths to prioritize crawling. These pages typically contain contact information.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": ["/contact", "/about", "/team", "/impressum", "/support"],
+      "prefill": ["/contact", "/about", "/team", "/impressum", "/support"]
+    },
+    "extractEmails": {
+      "title": "Extract Emails",
+      "type": "boolean",
+      "description": "Extract email addresses from page content.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "extractPhones": {
+      "title": "Extract Phone Numbers",
+      "type": "boolean",
+      "description": "Extract phone numbers from page content.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "extractSocials": {
+      "title": "Extract Social Media Links",
+      "type": "boolean",
+      "description": "Extract social media profile links (LinkedIn, Twitter/X, Facebook, Instagram, YouTube, GitHub).",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "extractAddresses": {
+      "title": "Extract Addresses",
+      "type": "boolean",
+      "description": "Extract physical addresses from page content.",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrency",
+      "type": "integer",
+      "description": "Maximum concurrent requests. Lower values are more polite to target servers.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20,
+      "editor": "number",
+      "prefill": 5
+    },
+    "requestDelay": {
+      "title": "Request Delay (ms)",
+      "type": "integer",
+      "description": "Delay between requests in milliseconds. Higher values are more polite to target servers.",
+      "default": 1000,
+      "minimum": 0,
+      "maximum": 10000,
+      "editor": "number",
+      "prefill": 1000
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "type": "object",
+      "description": "Proxy settings. Defaults to Apify datacenter proxies.",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true
+      },
+      "prefill": {
+        "useApifyProxy": true
+      }
+    }
+  }
+}

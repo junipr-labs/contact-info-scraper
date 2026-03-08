@@ -1,0 +1,105 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": "string",
+        "title": "URL",
+        "description": "The website URL that was scraped for contact information"
+      },
+      "emails": {
+        "type": "array",
+        "title": "Email Addresses",
+        "description": "Email addresses found on the website",
+        "items": {
+          "type": "string"
+        }
+      },
+      "phones": {
+        "type": "array",
+        "title": "Phone Numbers",
+        "description": "Phone numbers found on the website",
+        "items": {
+          "type": "string"
+        }
+      },
+      "socialProfiles": {
+        "type": "object",
+        "title": "Social Media Profiles",
+        "description": "Social media profile URLs found on the website",
+        "properties": {
+          "linkedin": {
+            "type": ["string", "null"],
+            "title": "LinkedIn",
+            "description": "LinkedIn profile or company page URL"
+          },
+          "twitter": {
+            "type": ["string", "null"],
+            "title": "Twitter/X",
+            "description": "Twitter or X profile URL"
+          },
+          "facebook": {
+            "type": ["string", "null"],
+            "title": "Facebook",
+            "description": "Facebook page URL"
+          },
+          "instagram": {
+            "type": ["string", "null"],
+            "title": "Instagram",
+            "description": "Instagram profile URL"
+          },
+          "youtube": {
+            "type": ["string", "null"],
+            "title": "YouTube",
+            "description": "YouTube channel URL"
+          },
+          "github": {
+            "type": ["string", "null"],
+            "title": "GitHub",
+            "description": "GitHub profile or organization URL"
+          }
+        }
+      },
+      "addresses": {
+        "type": "array",
+        "title": "Physical Addresses",
+        "description": "Physical addresses found on the website",
+        "items": {
+          "type": "string"
+        }
+      },
+      "contactPageUrl": {
+        "type": ["string", "null"],
+        "title": "Contact Page URL",
+        "description": "URL of the contact or about page if found"
+      },
+      "scrapedAt": {
+        "type": "string",
+        "title": "Scraped At",
+        "description": "ISO 8601 timestamp of when the scraping was performed"
+      }
+    },
+    "required": ["url", "emails", "phones", "socialProfiles", "addresses", "scrapedAt"]
+  },
+  "views": {
+    "overview": {
+      "title": "Contact Information",
+      "description": "Extracted contact details per website",
+      "transformation": {
+        "fields": ["url", "emails", "phones", "contactPageUrl", "scrapedAt"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": { "label": "Website", "format": "link" },
+          "emails": { "label": "Emails", "format": "text" },
+          "phones": { "label": "Phones", "format": "text" },
+          "contactPageUrl": { "label": "Contact Page", "format": "link" },
+          "scrapedAt": { "label": "Scraped At", "format": "text" }
+        }
+      }
+    }
+  }
+}

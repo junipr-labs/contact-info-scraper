@@ -1,0 +1,22 @@
+{
+  "actorSpecification": 1,
+  "name": "contact-info-scraper",
+  "title": "Contact Info Scraper",
+  "description": "Scrape contact information (emails, phone numbers, social media links, addresses) from any website. Crawls pages looking for contact details in content, footers, and dedicated contact pages.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "environmentVariables": {},
+  "meta": {
+    "categories": ["LEAD_GENERATION", "DEVELOPER_TOOLS"],
+    "defaultRunOptions": {
+      "build": "latest",
+      "memoryMbytes": 2048,
+      "timeoutSecs": 600
+    }
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

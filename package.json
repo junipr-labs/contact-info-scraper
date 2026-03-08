@@ -1,0 +1,25 @@
+{
+  "name": "@junipr/contact-info-scraper",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Scrape contact information (emails, phone numbers, social media links, addresses) from any website. Crawls pages looking for contact details in content, footers, and dedicated contact pages.",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "node dist/main.js",
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "dependencies": {
+    "apify": "^3.2.0",
+    "crawlee": "^3.11.0",
+    "cheerio": "^1.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  },
+  "author": "Jesse Eldridge <dev@junipr.io>",
+  "license": "MIT"
+}
